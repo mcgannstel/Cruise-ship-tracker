@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Home • Cruise Tracker{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<div class="p-4 mb-4 bg-white rounded shadow-sm">
+  <h1 class="h3 mb-1">Welcome to the Cruise Ship Tracker 🚢</h1>
+  <p class="text-muted mb-0">
+    Upcoming cruise arrivals and ship information.
+  </p>
+</div>
+
+<div class="row g-4">
+
+  <!-- 7-day calendar -->
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">
+        Arrivals over the next 7 days
+      </div>
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Date</th>
+            <th class="text-end">Ships arriving</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in week_counts %}
+          <tr>
+            <td>
+              {{ d.arrival_date.strftime("%A %d %B") }}
+            </td>
+            <td class="text-end fw-semibold">
+              {{ d.ship_count }}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="2" class="text-muted text-center">
+              No arrivals scheduled
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Next ship -->
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">
+        Next ship arriving
+      </div>
+      <div class="card-body">
+        {% if next_ship %}
+          <h5 class="mb-2">{{ next_ship.ShipName }}</h5>
+          <p class="mb-1">
+            <strong>Arrival:</strong>
+            {{ next_ship.arrivaldatetime.strftime("%A %d %B, %I:%M %p") }}
+          </p>
+          <p class="mb-1">
+            <strong>Berth:</strong> {{ next_ship.Berth or "—" }}
+          </p>
+          <p class="mb-0">
+            <strong>Pax (max):</strong> {{ next_ship.PaxMax or "—" }}
+          </p>
+        {% else %}
+          <p class="text-muted mb-0">
+            No upcoming arrivals found.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

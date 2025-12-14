@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Schedule • Cruise Tracker{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Cruise schedule</h1>
+
+<div class="table-responsive">
+  <table class="table table-sm table-striped align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Arrival</th>
+        <th>Departure</th>
+        <th>Ship</th>
+        <th>Berth</th>
+        <th>Pax (max)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in schedule %}
+      <tr>
+        <td>  {{ r.arrivaldatetime.strftime("%A %d %B, %I:%M %p") }}
+</td>
+        <td>  {{ r.departuredatetime.strftime("%A %d %B, %I:%M %p") }}
+        </td><td>{{ r.shipname }}</td>
+        <td>{{ r.berth or "—" }}</td>
+        <td>{{ r.paxmax or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

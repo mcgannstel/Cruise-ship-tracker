@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Ships • Cruise Tracker{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Ships</h1>
+
+<div class="table-responsive">
+  <table class="table table-sm table-striped align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Ship</th>
+        <th>Cruise line</th>
+        <th>Year built</th>
+        <th>Passengers</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in ships %}
+      <tr>
+        <td>
+          {% if s.shipnameurl %}
+            <a href="{{ s.shipnameurl }}" target="_blank">{{ s.shipname }}</a>
+          {% else %}
+            {{ s.shipname }}
+          {% endif %}
+        </td>
+        <td>{{ s.cruiselinename or "—" }}</td>
+        <td>{{ s.yearbuilt or "—" }}</td>
+        <td>
+          {% if s.minpassengers and s.maxpassengers %}
+
+          {%if s.minpassengers == s.maxpassengers%}
+                                {{ s.minpassengers }}
+
+          {%else%}
+                   {{ s.minpassengers }}–{{ s.maxpassengers }}
+                    {%endif%}
+
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
